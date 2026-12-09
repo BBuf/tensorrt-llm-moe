@@ -1,27 +1,21 @@
-# NOTE
+# TensorRT-LLM MoE as a PyTorch extension
 
-**The `tensorrt-llm-moe` will be take over by sglang-project team(https://github.com/sgl-project), and the code will be moved to `sgl-project/tensorrt-llm-moe`.**
+This repository preserves an experimental integration of NVIDIA's TensorRT-LLM mixture-of-experts kernels. It exposes a fused expert layer to PyTorch and checks its output against a reference built from PyTorch operations. The integration is frozen at this repository. For current development, see [NVIDIA TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) and [SGLang's MoE implementations](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt/layers/moe).
 
-And We will **open source the repo** when feature is stable and ready when integrate into SGLang.
+## Follow one routed token
 
-Finally, I'm also a member of sglang devlopment team, welcome to join us.
+1. Start at the [PyTorch test](tests/tensorrt_llm_moe_test.py). Its reference selects the top-k experts, computes both expert projections with an activation between them, and combines the weighted outputs.
+2. Follow `trt_llm_fused_moe` through the [PyTorch binding](moe/moe.cpp) into the [routing kernels](cpp/tensorrt_llm/kernels/mixtureOfExperts/moe_kernels.cu) and the [expert GEMM launchers](cpp/tensorrt_llm/kernels/cutlass_kernels/moe_gemm/launchers).
+3. Compare the fused result to the reference with `torch.testing.assert_close`. The test includes 32 experts, top-2 and top-4 routing, and separate tolerances for FP32, FP16 and BF16.
 
-# tensorrt-llm-moe
-Use TensorRT LLM MoE as a library
+## Historical build and test
 
-### Build
+Use a Linux environment with CUDA-enabled PyTorch, the NVIDIA CUDA toolkit and TensorRT development headers. The build script lists SM80 and SM90 and checks the toolkit version. The CUTLASS submodule must be present. [Build configuration](setup.py) · [CUTLASS submodule settings](.gitmodules)
 
-```shell
-apt-get install tensorrt
-python3 setup.py develop
+```sh
+git submodule update --init --recursive
+python -m pip install -r requirements.txt
+python -m pip install parameterized
+python setup.py develop
+python tests/tensorrt_llm_moe_test.py
 ```
-
-### Test
-
-#### end2end MoE test
-```shell
-python3 tests/tensorrt_llm_moe_test.py
-```
-
-
-
