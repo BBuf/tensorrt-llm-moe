@@ -1,9 +1,18 @@
 import torch
 import torch.nn.functional as F
-import numpy as np
 import unittest
 from typing import Dict, Any, List, Tuple
 from parameterized import parameterized
+
+
+def select_experts(logits: torch.Tensor, k: int) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Return normalized top-k probabilities in FP32 without changing the input."""
+    if logits.ndim != 2 or not 1 <= k <= logits.shape[1]:
+        raise ValueError("expected [tokens, experts] logits and 1 <= k <= experts")
+    gates = F.softmax(logits.float(), dim=-1)
+    scales, indices = torch.topk(gates, k, dim=-1)
+    return scales / scales.sum(dim=-1, keepdim=True), indices
+
 
 class TestMoe(unittest.TestCase):
     """Test class for MoE (Mixture of Experts) model"""
@@ -52,10 +61,10 @@ class TestMoe(unittest.TestCase):
             torch.Tensor: Computation result
         """
         res = torch.zeros(size=[activations.shape[0], weights.shape[-1]], 
-                         dtype=activations.dtype, device='cuda')
+                         dtype=activations.dtype, device=activations.device)
         for row in range(activations.shape[0]):
             row_expert = expert_for_row[row]
-            torch.matmul(activations[row], weights[row_expert], 
+            torch.matmul(activations[row : row + 1], weights[row_expert],
                         out=res[row : row + 1, :])
         return res
 
@@ -166,10 +175,7 @@ class TestMoe(unittest.TestCase):
         Returns:
             torch.Tensor: Computation result
         """
-        input_dict["gating_output"] = input_dict["gating_output"].to(torch.float32)
-        gates = F.softmax(input_dict["gating_output"], dim=-1).to(input_dict["gating_output"].dtype)
-        expert_scales, experts_for_row = torch.topk(gates, k, dim=-1)
-        expert_scales /= expert_scales.sum(dim=-1, keepdim=True)
+        expert_scales, experts_for_row = select_experts(input_dict["gating_output"], k)
 
         output = torch.zeros_like(input_dict["input_activations"])
         
