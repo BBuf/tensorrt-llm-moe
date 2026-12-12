@@ -1,0 +1,59 @@
+test_moe_0_fp32_silu (__main__.TestMoe.test_moe_0_fp32_silu)
+Parameterized MoE test [with name='fp32_silu', dtype=torch.float32, quant_type=torch.float32, rtol=0.001, atol=1e-05] ... WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+ok
+test_moe_1_fp16_silu (__main__.TestMoe.test_moe_1_fp16_silu)
+Parameterized MoE test [with name='fp16_silu', dtype=torch.float16, quant_type=torch.float16, rtol=0.1, atol=0.01] ... WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+ok
+test_moe_2_bf16_silu (__main__.TestMoe.test_moe_2_bf16_silu)
+Parameterized MoE test [with name='bf16_silu', dtype=torch.bfloat16, quant_type=torch.bfloat16, rtol=0.1, atol=0.01] ... WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+WARNING: Could not find config for sm version 100
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.179s
+
+OK

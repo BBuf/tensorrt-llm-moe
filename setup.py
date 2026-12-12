@@ -151,7 +151,9 @@ for capability in compute_capabilities:
 
 # Use NVCC threads to parallelize the build.
 if nvcc_cuda_version >= Version("11.2"):
-    num_threads = min(os.cpu_count(), 8)
+    num_threads = min(os.cpu_count() or 1, int(os.environ.get("NVCC_THREADS", "8")))
+    if num_threads < 1:
+        raise ValueError("NVCC_THREADS must be a positive integer")
     NVCC_FLAGS += ["--threads", str(num_threads)]
 
 
@@ -188,7 +190,16 @@ include_path.append(os.path.join(base_dir, '3rdparty/cutlass/include/'))
 include_path.append(os.path.join(base_dir, "3rdparty/cutlass/tools/util/include/"))
 include_path.append(os.path.join(base_dir, 'cpp/'))
 include_path.append(os.path.join(base_dir, 'cpp/tensorrt_llm/cutlass_extensions/include/'))
-extra_link_args = ["-L/usr/lib/x86_64-linux-gnu/", "-lnvinfer"]
+# The fused extension uses TensorRT's DataType declarations. The plugin
+# sources that call TensorRT runtime functions are not in the source list.
+trt_headers = os.environ.get("TENSORRT_INCLUDE_DIR")
+if trt_headers:
+    if not os.path.isfile(os.path.join(trt_headers, "NvInferRuntime.h")):
+        raise ValueError("TENSORRT_INCLUDE_DIR must contain NvInferRuntime.h")
+    include_path.insert(0, os.path.abspath(trt_headers))
+    extra_link_args = []
+else:
+    extra_link_args = ["-L/usr/lib/x86_64-linux-gnu/", "-lnvinfer"]
 
 libraries = ["cuda"]
 th_moe_extension = CUDAExtension(

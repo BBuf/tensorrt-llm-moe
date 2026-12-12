@@ -1,0 +1,25 @@
+{"device": "NVIDIA B200", "capability": [10, 0], "torch": "2.8.0+cu128", "cuda": "12.8"}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float32", "rows": 3, "k": 2, "max_abs": 4.76837158203125e-07, "relative_l2": 5.592700631495973e-07, "atol": 1e-05, "rtol": 0.001, "l2_limit": 0.0001}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float32", "rows": 3, "k": 4, "max_abs": 4.172325134277344e-07, "relative_l2": 5.663573574565817e-07, "atol": 1e-05, "rtol": 0.001, "l2_limit": 0.0001}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float32", "rows": 257, "k": 2, "max_abs": 2.384185791015625e-07, "relative_l2": 1.3910243978898507e-07, "atol": 1e-05, "rtol": 0.001, "l2_limit": 0.0001}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float32", "rows": 257, "k": 4, "max_abs": 2.384185791015625e-07, "relative_l2": 1.5633935390724218e-07, "atol": 1e-05, "rtol": 0.001, "l2_limit": 0.0001}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float16", "rows": 3, "k": 2, "max_abs": 0.000289231538772583, "relative_l2": 0.00035246912739239633, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.005}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float16", "rows": 3, "k": 4, "max_abs": 0.0002892613410949707, "relative_l2": 0.00036785268457606435, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.005}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float16", "rows": 257, "k": 2, "max_abs": 0.0004886388778686523, "relative_l2": 0.0003614175657276064, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.005}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.float16", "rows": 257, "k": 4, "max_abs": 0.0004824399948120117, "relative_l2": 0.0003622506628744304, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.005}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.bfloat16", "rows": 3, "k": 2, "max_abs": 0.002474755048751831, "relative_l2": 0.0028234925121068954, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.03}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.bfloat16", "rows": 3, "k": 4, "max_abs": 0.003151118755340576, "relative_l2": 0.0029948377050459385, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.03}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.bfloat16", "rows": 257, "k": 2, "max_abs": 0.0041318535804748535, "relative_l2": 0.0028659654781222343, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.03}
+WARNING: Could not find config for sm version 100
+{"dtype": "torch.bfloat16", "rows": 257, "k": 4, "max_abs": 0.004221498966217041, "relative_l2": 0.0028849707450717688, "atol": 0.01, "rtol": 0.1, "l2_limit": 0.03}
