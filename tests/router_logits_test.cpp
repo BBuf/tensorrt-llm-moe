@@ -19,6 +19,12 @@ int main() {
             TORCH_CHECK(data[i] == input.flatten()[i].item<float>());
         }
         TORCH_CHECK((input.data_ptr() == converted.data_ptr()) == (dtype == at::kFloat));
+        const auto scales = moe::router_scales_fp32(input, 2);
+        TORCH_CHECK(scales.scalar_type() == at::kFloat);
+        TORCH_CHECK(scales.sizes() == at::IntArrayRef({2, 2}));
+        TORCH_CHECK(scales.device() == input.device());
+        TORCH_CHECK(scales.is_contiguous());
+        TORCH_CHECK(scales.numel() * scales.element_size() == 16);
         std::cout << dtype << ": " << input.numel() * input.element_size() << " -> "
                   << converted.numel() * converted.element_size() << " bytes, values OK\n";
     }

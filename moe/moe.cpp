@@ -135,8 +135,8 @@ Tensor trt_llm_fused_moe_helper(Tensor                            input_activati
     auto                 fc2_output =
         torch::empty({k * num_rows, hidden_size}, torch::dtype(_st).device(torch::kCUDA).requires_grad(false));
 
-    auto expert_scales     = torch::empty({num_rows, k}, torch::dtype(_st).device(torch::kCUDA).requires_grad(false));
-    T*   expert_scales_ptr = get_ptr<T>(expert_scales);
+    auto expert_scales = moe::router_scales_fp32(router_logits, k);
+    float* expert_scales_ptr = expert_scales.data_ptr<float>();
 
     auto expanded_source_row_to_expanded_dest_row =
         torch::empty({num_rows, k}, torch::dtype(torch::kInt32).device(torch::kCUDA).requires_grad(false));
