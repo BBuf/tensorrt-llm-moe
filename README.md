@@ -8,6 +8,30 @@ This repository preserves an experimental integration of NVIDIA's TensorRT-LLM m
 2. Follow `trt_llm_fused_moe` through the [PyTorch binding](moe/moe.cpp) into the [routing kernels](cpp/tensorrt_llm/kernels/mixtureOfExperts/moe_kernels.cu) and the [expert GEMM launchers](cpp/tensorrt_llm/kernels/cutlass_kernels/moe_gemm/launchers).
 3. Compare the fused result to the reference with `torch.testing.assert_close`. The test includes 32 experts, top-2 and top-4 routing, and separate tolerances for FP32, FP16 and BF16.
 
+## Work through one token on a CPU
+
+Start with `x = [2, -1]` and gate logits `log([6, 3, 1])`. Softmax gives probabilities `[0.6, 0.3, 0.1]`. Top-2 routing keeps experts 0 and 1. The selected probabilities sum to 0.9, so the [reference](tests/tensorrt_llm_moe_test.py) renormalizes them to 2/3 and 1/3 before combining expert outputs.
+
+Take the first projection and activation as identity. Give the three experts second projections of I, 4I and 99I.
+
+| Expert | Output if evaluated | Weight after top-2 |
+| ---: | --- | ---: |
+| 0 | [2, −1] | 2/3 |
+| 1 | [8, −4] | 1/3 |
+| 2 | [198, −99] | 0 |
+
+The weighted result is `[4, -2]`. Without renormalization it would be `[3.6, -1.8]`. The deliberately large third expert makes accidental inclusion easy to spot.
+
+Run the [CPU test](tests/test_routing_cpu.py) from the repository root in an environment with PyTorch and `parameterized` installed.
+
+```sh
+python tests/test_routing_cpu.py -v
+```
+
+A second test evaluates all four experts using two tensor contractions with SiLU between them. It sorts logits, applies softmax only to selected logits and compares against the row-by-row implementation for k=1, 2 and 4. The gate inputs cover FP32, FP16 and BF16. The CPU projections use FP32. The fixture avoids ties so it makes no assumption about tie ordering.
+
+These tests exercise reference arithmetic only. They do not import the extension, check the packed CUDA weights or demonstrate fused performance.
+
 ## Historical build and test
 
 Use a Linux environment with CUDA-enabled PyTorch, the NVIDIA CUDA toolkit and TensorRT development headers. The build script lists SM80 and SM90 and checks the toolkit version. The CUTLASS submodule must be present. [Build configuration](setup.py) · [CUTLASS submodule settings](.gitmodules)
