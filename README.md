@@ -19,3 +19,9 @@ python -m pip install parameterized
 python setup.py develop
 python tests/tensorrt_llm_moe_test.py
 ```
+
+### Check the router's FP32 buffer separately
+
+The [entry point](moe/moe.cpp) accepts gate logits in the activation dtype. The [runner](cpp/tensorrt_llm/kernels/mixtureOfExperts/moe_kernels.h) consumes `float const*`. Casting a pointer cannot convert FP16 or BF16 values into FP32. For example, a 2 × 3 half-precision gate matrix stores 12 bytes. Reading six floats requires 24 bytes. The [conversion](moe/router_logits.h) keeps an owning tensor alive through the call and reuses FP32 input storage when possible.
+
+With PyTorch installed and a C++20 compiler on macOS or Linux, run `python tests/check_router_logits.py`. It builds a small CPU executable against the installed ATen libraries and checks every converted value, including a rounded fraction, input immutability and the FP32 no-copy case. It does not build the extension or exercise a CUDA kernel. The fused tests above still require a compatible GPU build.

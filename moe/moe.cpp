@@ -10,6 +10,7 @@
 #include "tensorrt_llm/kernels/cutlass_kernels/cutlass_preprocessors.h"
 
 #include "utils.h"
+#include "router_logits.h"
 
 using torch::Tensor;
 
@@ -106,7 +107,8 @@ Tensor trt_llm_fused_moe_helper(Tensor                            input_activati
     auto      stream      = at::cuda::getCurrentCUDAStream().stream();
 
     T* input_act_ptr     = get_ptr<T>(input_activations);
-    float* gating_output_ptr = get_ptr<float>(gating_output);
+    const auto router_logits = moe::router_logits_fp32(gating_output);
+    const float* gating_output_ptr = router_logits.data_ptr<float>();
 
     WeightType*           fc1_expert_weights_ptr = get_ptr<WeightType>(fc1_expert_weights);
 
